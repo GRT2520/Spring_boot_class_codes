@@ -24,6 +24,7 @@ public class Student_Service_Impl implements Student_service {
 	}
 
 	@Override
+	@Transactional
 	public String update(Student student) {
 		if(student_repo.existsById(student.getId())) {
 			student_repo.save(student);
