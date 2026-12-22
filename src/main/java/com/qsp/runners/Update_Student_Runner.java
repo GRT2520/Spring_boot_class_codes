@@ -6,7 +6,7 @@ import org.springframework.stereotype.Component;
 
 import com.qsp.entites.Student;
 import com.qsp.services.Student_service;
-@Component
+//@Component
 public class Update_Student_Runner implements CommandLineRunner {
 	@Autowired
 	private Student_service student_service;

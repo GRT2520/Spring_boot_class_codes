@@ -1,5 +1,7 @@
 package com.qsp.service_implements;
 
+import java.util.Optional;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -31,5 +33,17 @@ public class Student_Service_Impl implements Student_service {
 			return "student updated : "+student.toString();
 		}
 		return "student not present with id" + student.getId();
+	}
+
+	@Override
+	public String read_student(Integer id) {
+		Optional<Student> optStudent = student_repo.findById(id);
+		if(optStudent.isEmpty()) {
+			return "student is not present with id"+id;
+		}
+		else {
+			Student student = optStudent.get();
+			return student.toString();
+		}
 	}
 }
