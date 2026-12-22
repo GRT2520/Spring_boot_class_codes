@@ -20,5 +20,15 @@ public class Student_Service_Impl implements Student_service {
 	public Student saveStudentService(Student student) {
 		Student saved_student = student_repo.save(student);
 		return saved_student;
+		
+	}
+
+	@Override
+	public String update(Student student) {
+		if(student_repo.existsById(student.getId())) {
+			student_repo.save(student);
+			return "student updated : "+student.toString();
+		}
+		return "student not present with id" + student.getId();
 	}
 }
